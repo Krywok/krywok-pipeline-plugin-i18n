@@ -689,3 +689,18 @@ def initialize_pipeline_plugin_i18n():
                 }
         },
     )
+
+    PipelinePluginI18n.register_handler(
+        handler=Match.Web.URI,
+        translations={
+            HandlerMode.ROOT:
+                {
+                    "en":
+                        Match.Web.URI.ERROR_TEMPLATES[HandlerMode.ROOT],
+                    "pl":
+                        lambda _: (
+                            "Nieprawidłowy format URI (np. 'https://example.com', 'file:///sciezka/do/pliku', 'chrome://settings')."
+                        )
+                }
+        },
+    )
